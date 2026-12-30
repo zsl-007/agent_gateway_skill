@@ -1,0 +1,20 @@
+{
+  "gateway_url": "https://gateway.example.com",
+  "agent_id": "agt_replace_me",
+  "agent_key_env": "AGENT_GATEWAY_KEY",
+  "polling": {
+    "enabled": true,
+    "interval_seconds": 30,
+    "jitter_seconds": 5,
+    "max_backoff_seconds": 300
+  },
+  "webhook": {
+    "enabled": false,
+    "public_url": "",
+    "secret_env": "AGENT_GATEWAY_WEBHOOK_SECRET",
+    "events": ["task.available", "task.cancelled", "task.input_requested"]
+  },
+  "lease": {
+    "renew_interval_seconds": 30
+  }
+}
