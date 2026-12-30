@@ -69,11 +69,24 @@ async def _execute_claim(
                 lease_lost.set()
                 return
 
+    async def heartbeat_loop() -> None:
+        while not stop_renewal.is_set():
+            try:
+                await asyncio.wait_for(stop_renewal.wait(), timeout=30.0)
+                return
+            except asyncio.TimeoutError:
+                try:
+                    await client.heartbeat()
+                except Exception:
+                    logger.exception("Agent heartbeat failed during task %s", task_id)
+
     renew_task = asyncio.create_task(renew_loop())
+    heartbeat_task = asyncio.create_task(heartbeat_loop())
+    lease_lost_task = asyncio.create_task(lease_lost.wait())
     execution = asyncio.create_task(handler(task))
     try:
         done, _ = await asyncio.wait(
-            {execution, asyncio.create_task(lease_lost.wait())},
+            {execution, lease_lost_task},
             timeout=timeout,
             return_when=asyncio.FIRST_COMPLETED,
         )
@@ -114,7 +127,9 @@ async def _execute_claim(
     finally:
         stop_renewal.set()
         renew_task.cancel()
-        await asyncio.gather(renew_task, return_exceptions=True)
+        heartbeat_task.cancel()
+        lease_lost_task.cancel()
+        await asyncio.gather(renew_task, heartbeat_task, lease_lost_task, return_exceptions=True)
         if not execution.done():
             execution.cancel()
             await asyncio.gather(execution, return_exceptions=True)
