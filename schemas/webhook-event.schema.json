@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-gateway.dev/schemas/webhook-event.schema.json",
+  "title": "WebhookEvent",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "created_at",
+    "protocol_version",
+    "data"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_type": {
+      "enum": [
+        "task.available",
+        "task.cancelled",
+        "task.input_requested",
+        "task.result_submitted"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "protocol_version": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}
