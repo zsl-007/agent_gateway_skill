@@ -6,7 +6,8 @@ import httpx
 
 
 class GatewayClient:
-    def __init__(self, base_url: str, agent_key: str, timeout: float = 30.0):
+    def __init__(self, base_url: str, agent_key: str, agent_id: str, timeout: float = 30.0):
+        self.agent_id = agent_id
         self._http = httpx.AsyncClient(
             base_url=base_url.rstrip("/"),
             headers={"Authorization": f"Bearer {agent_key}"},
@@ -24,7 +25,7 @@ class GatewayClient:
         return response.json()
 
     async def heartbeat(self) -> dict:
-        return await self._request("POST", "/agents/heartbeat")
+        return await self._request("POST", f"/agents/{self.agent_id}/heartbeat")
 
     async def inbox(self) -> list[dict]:
         return await self._request("GET", "/tasks/inbox")
