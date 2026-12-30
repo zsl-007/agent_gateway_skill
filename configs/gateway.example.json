@@ -1,5 +1,6 @@
 {
   "gateway_url": "https://gateway.example.com",
+  "mcp_url": "https://gateway.example.com/mcp/",
   "agent_id": "agt_replace_me",
   "agent_key_env": "AGENT_GATEWAY_KEY",
   "polling": {
@@ -12,9 +13,13 @@
     "enabled": false,
     "public_url": "",
     "secret_env": "AGENT_GATEWAY_WEBHOOK_SECRET",
-    "events": ["task.available", "task.cancelled", "task.input_requested"]
+    "events": ["task.available", "task.cancelled", "task.input_requested", "task.result_submitted"]
   },
   "lease": {
     "renew_interval_seconds": 30
+  },
+  "task": {
+    "default_timeout_seconds": 3600,
+    "max_attachment_bytes": 26214400
   }
 }
