@@ -6,7 +6,8 @@
   "required": [
     "agent_id",
     "agent_name",
-    "status"
+    "status",
+    "visibility"
   ],
   "properties": {
     "agent_id": {
@@ -32,6 +33,12 @@
         "online",
         "offline",
         "disabled"
+      ]
+    },
+    "visibility": {
+      "enum": [
+        "private",
+        "public"
       ]
     },
     "roles": {
