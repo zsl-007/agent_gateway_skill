@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-gateway.dev/schemas/permission.schema.json",
+  "title": "AgentPermission",
+  "type": "object",
+  "required": [
+    "target_agent_id",
+    "grantee_user_id",
+    "permissions",
+    "status"
+  ],
+  "properties": {
+    "target_agent_id": {
+      "type": "string"
+    },
+    "grantee_user_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "grantee_agent_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "agent:discover",
+          "task:send",
+          "task:read",
+          "task:cancel"
+        ]
+      }
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "revoked"
+      ]
+    }
+  },
+  "additionalProperties": false
+}
