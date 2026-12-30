@@ -6,6 +6,7 @@
 
 ```python
 import asyncio
+import os
 from adapters.http.client import GatewayClient
 from adapters.http.worker import run_polling_worker
 
@@ -20,6 +21,7 @@ async def main():
     client = GatewayClient(
         base_url="https://gateway.example.com",
         agent_key=os.environ["AGENT_GATEWAY_KEY"],
+        agent_id=os.environ["AGENT_GATEWAY_AGENT_ID"],
     )
     try:
         await run_polling_worker(client, execute)
