@@ -24,5 +24,7 @@ def verify_gateway_webhook(
         timestamp.encode("ascii") + b"." + raw_body,
         hashlib.sha256,
     ).hexdigest()
-    supplied = signature_header.removeprefix("v1=")
+    if not signature_header.startswith("v1="):
+        return False
+    supplied = signature_header[3:]
     return hmac.compare_digest(expected, supplied)
